@@ -1,8 +1,8 @@
 {
-  "botName": "Khisha Bot",
-  "prefix": "!",
+  "botName": "Krishna Bot",
+  "prefix": ".",
   "timeZone": "Asia/Dhaka",
-  "adminIDs": [],
+  "adminIDs": [61596275021666],
   "dashboard": {
     "password": ""
   },
