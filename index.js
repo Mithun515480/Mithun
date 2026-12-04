@@ -1,5 +1,5 @@
 /**
- * Khisha Bot — Supervisor
+ * Krishna Bot — Supervisor
  * Runs the real bot (src/bot.js) as a child process and keeps it alive:
  *   - auto-restart with exponential backoff
  *   - freeze watchdog (no heartbeat for 10 min -> force restart)
@@ -17,7 +17,7 @@ const crypto = require("crypto");
 const ROOT = __dirname;
 const config = JSON.parse(fs.readFileSync(path.join(ROOT, "config.json"), "utf8"));
 
-const BOT_NAME = config.botName || "Khisha Bot";
+const BOT_NAME = config.botName || "Krishna Bot";
 const PORT = process.env.PORT || (config.dashboard && config.dashboard.port) || 3000;
 const DASH_PASSWORD = process.env.DASHBOARD_PASSWORD || (config.dashboard && config.dashboard.password) || "";
 const FREEZE_TIMEOUT_MS = 10 * 60 * 1000;
