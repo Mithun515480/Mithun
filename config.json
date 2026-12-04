@@ -1,13 +1,14 @@
 {
-  "botToken": "YOUR_BOT_TOKEN_HERE",
-  "prefix": ".",
-  "adminIds": [8595002756],
-  "whiteListMode": {
-    "enable": false,
-    "whiteListIds": []
+  "botName": "Khisha Bot",
+  "prefix": "!",
+  "timeZone": "Asia/Dhaka",
+  "adminIDs": [],
+  "dashboard": {
+    "password": ""
   },
-  "groupSettings": {
-    "allowedGroups": [],
-    "restrictToAllowedGroups": false
+  "telegramNotify": {
+    "enable": false,
+    "botToken": "",
+    "chatId": ""
   }
 }
