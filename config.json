@@ -1,8 +1,9 @@
 {
   "botName": "Krishna Bot",
+  "creator": "Mithun",
   "prefix": ".",
   "timeZone": "Asia/Dhaka",
-  "adminIDs": [61596275021666],
+  "adminIDs": [100065121587371],
   "dashboard": {
     "password": ""
   },
