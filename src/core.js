@@ -1,5 +1,5 @@
 const path = require("path");
-const loginLib = require("Mithun-fca");
+const loginLib = require("mithun-fca");
 const { loadCommandRegistry, loadListeners, dispatch } = require("./loader");
 
 const LOGIN_TIMEOUT_MS = 60 * 1000;
