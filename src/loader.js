@@ -3,7 +3,7 @@ const path = require("path");
 const { isBanned } = require("./utils/db");
 
 /**
- * Loads every .js file in a folder as a Khisha command module.
+ * Loads every .js file in a folder as a Krishna command module.
  * Expected shape: module.exports = { meta: { name, description, aliases, adminOnly }, execute: async (ctx) => {} }
  */
 function loadCommandRegistry(dir) {
@@ -17,12 +17,12 @@ function loadCommandRegistry(dir) {
       delete require.cache[require.resolve(fullPath)];
       mod = require(fullPath);
     } catch (err) {
-      console.error(`[KHISHA] ${file} লোড হয়নি (সিনট্যাক্স/ইমপোর্ট এরর):`, err.message);
+      console.error(`[KRISHNA] ${file} লোড হয়নি (সিনট্যাক্স/ইমপোর্ট এরর):`, err.message);
       continue;
     }
 
     if (!mod.meta || !mod.meta.name || typeof mod.execute !== "function") {
-      console.warn(`[KHISHA] Skipped ${file} — needs "meta.name" and "execute".`);
+      console.warn(`[KRISHNA] Skipped ${file} — needs "meta.name" and "execute".`);
       continue;
     }
 
@@ -52,12 +52,12 @@ function loadListeners(dir) {
       delete require.cache[require.resolve(fullPath)];
       mod = require(fullPath);
     } catch (err) {
-      console.error(`[KHISHA] listener ${file} লোড হয়নি (সিনট্যাক্স/ইমপোর্ট এরর):`, err.message);
+      console.error(`[KRISHNA] listener ${file} লোড হয়নি (সিনট্যাক্স/ইমপোর্ট এরর):`, err.message);
       continue;
     }
 
     if (typeof mod.onMessage !== "function") {
-      console.warn(`[KHISHA] Skipped listener ${file} — needs "onMessage".`);
+      console.warn(`[KRISHNA] Skipped listener ${file} — needs "onMessage".`);
       continue;
     }
     listeners.push(mod);
@@ -76,7 +76,7 @@ async function dispatch({ api, event, registry, listeners, config, commandsDir }
       const handled = await listener.onMessage({ api, event, config });
       if (handled) return;
     } catch (err) {
-      console.error("[KHISHA] Listener error:", err);
+      console.error("[KRISHNA] Listener error:", err);
     }
   }
 
@@ -98,7 +98,7 @@ async function dispatch({ api, event, registry, listeners, config, commandsDir }
   try {
     await command.execute({ api, event, args, config, registry, commandsDir });
   } catch (err) {
-    console.error(`[KHISHA] Command "${name}" failed:`, err);
+    console.error(`[KRISHNA] Command "${name}" failed:`, err);
     api.sendMessage("এই কমান্ড চালাতে গিয়ে একটা এরর হয়েছে।", event.threadID);
   }
 }
