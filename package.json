@@ -1,13 +1,17 @@
 {
-  "name": "telegram-bot",
-  "version": "1.1.0",
-  "description": "GoatBot-style command framework for Telegram (Telegraf) — inbox + group support",
+  "name": "khisha-bot",
+  "version": "2.0.0",
+  "description": "Khisha Bot — custom Facebook Messenger bot (own architecture, supervisor + dashboard, cookie/appstate login)",
   "main": "index.js",
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "start": "node index.js"
   },
   "dependencies": {
-    "telegraf": "^4.16.3",
-    "axios": "^1.7.9"
+    "@distube/ytdl-core": "^4.16.12",
+    "axios": "^1.16.0",
+    "sagor-fca": "^0.0.20"
   }
 }
