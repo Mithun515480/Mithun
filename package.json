@@ -1,7 +1,7 @@
 {
-  "name": "Krishna-bot",
+  "name": "krishna-bot",
   "version": "2.0.0",
-  "description": "krishna Bot — custom Facebook Messenger bot (own architecture, supervisor + dashboard, cookie/appstate login)",
+  "description": "Krishna Bot — custom Facebook Messenger bot (own architecture, supervisor + dashboard, cookie/appstate login)",
   "main": "index.js",
   "engines": {
     "node": ">=18"
@@ -13,5 +13,6 @@
     "@distube/ytdl-core": "^4.16.12",
     "axios": "^1.16.0",
     "sagor-fca": "^0.0.20"
-  }
+  },
+  "author": "Mithun"
 }
