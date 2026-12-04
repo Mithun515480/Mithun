@@ -1,5 +1,6 @@
 const { getReply } = require("../utils/teach");
 const { pickFallback } = require("../utils/chatReplies");
+const { apiReply } = require("../utils/babyApi");
 
 // "baby hi", "bot kemon acho", "বট ..." — must be the first word of the message.
 const WAKE_REGEX = /^(baby|bby|bot|বট)(\s+|$)/i;
@@ -11,8 +12,16 @@ function remember(id) {
   if (botMessageIDs.size > 500) botMessageIDs.delete(botMessageIDs.values().next().value);
 }
 
-function answer(api, event, text) {
-  const reply = getReply(text) || pickFallback();
+async function answer(api, event, text) {
+  let reply = null;
+  if (text) {
+    try {
+      reply = await apiReply(text, event.senderID);
+    } catch (_) {
+      reply = null; // API বন্ধ থাকলে নিচের লোকাল রিপ্লাইতে যাবে
+    }
+  }
+  reply = reply || getReply(text) || pickFallback();
   api.sendMessage(
     reply,
     event.threadID,
@@ -35,7 +44,7 @@ module.exports = {
       botMessageIDs.has(event.messageReply.messageID)
     ) {
       if (!isNaN(body)) return false; // ignore plain numbers
-      answer(api, event, body);
+      await answer(api, event, body);
       return true;
     }
 
@@ -44,7 +53,7 @@ module.exports = {
     if (!match) return false;
 
     const rest = body.slice(match[0].length).trim();
-    answer(api, event, rest);
+    await answer(api, event, rest);
     return true; // handled — skip prefix-command routing for this message
   },
 };
