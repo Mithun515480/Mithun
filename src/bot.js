@@ -10,9 +10,9 @@ const path = require("path");
 function rebrand(chunk) {
   if (typeof chunk !== "string") chunk = Buffer.isBuffer(chunk) ? chunk.toString("utf8") : String(chunk);
   return chunk
-    .replace(/Powered by (MITHUN|mithun)/g, "Powered by Mithun")
-    .replace(/(MITHUN|mithun)[ -]FCA/g, "Mithun FCA")
-    .replace(/MITHUN|mithun/g, "Mithun");
+    .replace(/Powered by (SAGOR|Sagor)/g, "Powered by Mithun")
+    .replace(/(SAGOR|Sagor)[ -]FCA/g, "Mithun FCA")
+    .replace(/SAGOR|Sagor/g, "Mithun");
 }
 for (const stream of [process.stdout, process.stderr]) {
   const original = stream.write.bind(stream);
