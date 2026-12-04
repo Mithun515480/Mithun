@@ -4,7 +4,22 @@
  */
 const fs = require("fs");
 const path = require("path");
-const { startKhishaBot } = require("./core");
+
+// Rebrand log text printed by the login library itself (strings hardcoded inside the npm package).
+// Case-sensitive on purpose, so module names like 'sagor-fca' in real error messages stay readable.
+function rebrand(chunk) {
+  if (typeof chunk !== "string") chunk = Buffer.isBuffer(chunk) ? chunk.toString("utf8") : String(chunk);
+  return chunk
+    .replace(/Powered by (MITHUN|mithun)/g, "Powered by Mithun")
+    .replace(/(MITHUN|mithun)[ -]FCA/g, "Mithun FCA")
+    .replace(/MITHUN|mithun/g, "Mithun");
+}
+for (const stream of [process.stdout, process.stderr]) {
+  const original = stream.write.bind(stream);
+  stream.write = (chunk, encoding, cb) => original(rebrand(chunk), encoding, cb);
+}
+
+const { startKrishnaBot } = require("./core");
 
 const ROOT = path.join(__dirname, "..");
 const config = JSON.parse(fs.readFileSync(path.join(ROOT, "config.json"), "utf8"));
@@ -22,18 +37,18 @@ for (const file of COOKIE_FILES) {
 }
 
 if (appStates.length === 0) {
-  console.error("[KHISHA] কোনো বৈধ appstate পাওয়া যায়নি (appstate.json / appstate2.json / appstate3.json) — কুকি বসাও।");
+  console.error("[KRISHNA] কোনো বৈধ appstate পাওয়া যায়নি (appstate.json / appstate2.json / appstate3.json) — কুকি বসাও।");
   process.exit(78);
 }
 
 process.on("uncaughtException", (err) => {
-  console.error("[KHISHA] Uncaught exception:", err);
+  console.error("[KRISHNA] Uncaught exception:", err);
 });
 process.on("unhandledRejection", (reason) => {
-  console.error("[KHISHA] Unhandled rejection:", reason);
+  console.error("[KRISHNA] Unhandled rejection:", reason);
 });
 
-startKhishaBot({ config, appStates }).catch((err) => {
-  console.error("[KHISHA] Fatal:", err);
+startKrishnaBot({ config, appStates }).catch((err) => {
+  console.error("[KRISHNA] Fatal:", err);
   process.exit(1);
 });
