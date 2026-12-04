@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khisha Bot Dashboard</title>
+<style>
+  :root {
+    --bg: #0f1115; --card: #171a21; --line: #262b36; --text: #e8eaf0; --muted: #8b93a7;
+    --ok: #3ecf8e; --bad: #ff6b6b; --warn: #f5c542; --accent: #6ea8fe; --btn: #222733;
+  }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #f4f5f8; --card: #ffffff; --line: #dde1ea; --text: #1b1f2a; --muted: #62697a; --ok: #12915a; --bad: #d63a3a; --warn: #a97800; --accent: #2563eb; --btn: #eef0f5; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 16px; display: grid; gap: 14px; }
+  h1 { font-size: 20px; margin: 4px 0 0; }
+  h2 { font-size: 14px; margin: 0 0 10px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .stat { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
+  .stat b { display: block; font-size: 17px; }
+  .stat span { color: var(--muted); font-size: 12px; }
+  .pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; border: 1px solid currentColor; }
+  .ok { color: var(--ok); } .bad { color: var(--bad); } .warn { color: var(--warn); }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; }
+  button, select, input, textarea {
+    font: inherit; color: var(--text); background: var(--btn); border: 1px solid var(--line);
+    border-radius: 8px; padding: 9px 14px;
+  }
+  button { cursor: pointer; font-weight: 600; }
+  button:active { transform: scale(.98); }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button.danger { color: var(--bad); }
+  input, textarea { width: 100%; }
+  textarea { min-height: 110px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 13px; }
+  #log { height: 300px; overflow: auto; background: #0a0c10; color: #cfd6e6; border-radius: 8px; padding: 10px;
+    font: 12px/1.45 ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; word-break: break-word; }
+  #log .err { color: #ff8f8f; }
+  .muted { color: var(--muted); font-size: 13px; }
+  .hidden { display: none; }
+  #msg { min-height: 20px; font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>🤖 Khisha Bot Dashboard</h1>
+
+  <section class="card" id="loginBox">
+    <h2>লগইন</h2>
+    <div class="row">
+      <input id="pw" type="password" placeholder="ড্যাশবোর্ড পাসওয়ার্ড" autocomplete="current-password" style="flex:1;min-width:180px">
+      <button class="primary" id="loginBtn">ঢুকো</button>
+    </div>
+    <p class="muted" id="loginErr"></p>
+  </section>
+
+  <div id="panel" class="hidden" style="display:grid;gap:14px">
+    <section class="card">
+      <h2>স্ট্যাটাস</h2>
+      <p><span id="statusPill" class="pill">…</span> <span class="muted" id="pauseNote"></span></p>
+      <div class="grid">
+        <div class="stat"><b id="sUptime">—</b><span>সুপারভাইজার আপটাইম</span></div>
+        <div class="stat"><b id="sBotUptime">—</b><span>বট আপটাইম</span></div>
+        <div class="stat"><b id="sRestarts">—</b><span>রিস্টার্ট</span></div>
+        <div class="stat"><b id="sHeartbeat">—</b><span>শেষ হার্টবিট</span></div>
+        <div class="stat"><b id="sCmds">—</b><span>কমান্ড / লিসেনার</span></div>
+        <div class="stat"><b id="sMem">—</b><span>মেমরি</span></div>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button id="bStart">▶ Start</button>
+        <button id="bRestart">🔄 Restart</button>
+        <button id="bStop" class="danger">⏹ Stop</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>কুকি (appstate)</h2>
+      <p class="muted" id="cookieStatus">লোড হচ্ছে…</p>
+      <div class="row" style="margin-bottom:8px">
+        <select id="slot"><option value="1">Slot 1 (appstate.json)</option><option value="2">Slot 2 (appstate2.json)</option><option value="3">Slot 3 (appstate3.json)</option></select>
+      </div>
+      <textarea id="cookieData" placeholder='[ {"key":"c_user", ... } ]  — নতুন appstate JSON এখানে পেস্ট করো'></textarea>
+      <div class="row" style="margin-top:8px"><button class="primary" id="saveCookie">সেভ করো</button></div>
+      <p class="muted">Render ফ্রি টিয়ারে এখানে সেভ করা কুকি রিডিপ্লয়ে মুছে যেতে পারে — স্থায়ী করতে GitHub-এ appstate.json আপডেট করো।</p>
+    </section>
+
+    <section class="card">
+      <h2>লাইভ লগ</h2>
+      <div id="log"></div>
+    </section>
+  </div>
+
+  <p id="msg" class="muted"></p>
+</main>
+
+<script>
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  var key = "";
+  try { key = sessionStorage.getItem("khisha_key") || ""; } catch (e) {}
+  var es = null, timer = null;
+
+  function say(t, cls) { var m = $("#msg"); m.textContent = t || ""; m.className = "muted " + (cls || ""); }
+
+  function api(path, opts) {
+    opts = opts || {};
+    opts.headers = Object.assign({ "Content-Type": "application/json", "x-dashboard-key": key }, opts.headers || {});
+    return fetch(path, opts).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (data) {
+        if (res.status === 401 || res.status === 403) { showLogin(data.error); throw new Error("auth"); }
+        if (!res.ok) throw new Error(data.error || "Error " + res.status);
+        return data;
+      });
+    });
+  }
+
+  function showLogin(err) {
+    $("#loginBox").classList.remove("hidden");
+    $("#panel").classList.add("hidden");
+    $("#loginErr").textContent = err || "";
+    if (es) { es.close(); es = null; }
+    if (timer) { clearInterval(timer); timer = null; }
+  }
+
+  function showPanel() {
+    $("#loginBox").classList.add("hidden");
+    $("#panel").classList.remove("hidden");
+    refresh();
+    loadCookies();
+    if (timer) clearInterval(timer);
+    timer = setInterval(refresh, 5000);
+    startLogs();
+  }
+
+  function refresh() {
+    api("/api/status").then(function (s) {
+      var pill = $("#statusPill");
+      var map = { ok: ["চালু", "ok"], bot_down: ["বন্ধ / রিস্টার্ট হচ্ছে", "bad"], stopped: ["Stop করা", "warn"], paused: ["পজড (কুকি এক্সপায়ার্ড)", "bad"] };
+      var m = map[s.status] || [s.status, "warn"];
+      pill.textContent = m[0]; pill.className = "pill " + m[1];
+      $("#pauseNote").textContent = s.pausedReason === "cookies_expired" ? "নতুন appstate দিলে নিজে থেকে চালু হবে" : "";
+      $("#sUptime").textContent = s.uptime;
+      $("#sBotUptime").textContent = s.botUptime;
+      $("#sRestarts").textContent = s.restarts;
+      $("#sHeartbeat").textContent = s.lastHeartbeat;
+      $("#sCmds").textContent = s.commands + " / " + s.listeners;
+      $("#sMem").textContent = s.memRss;
+    }).catch(function () {});
+  }
+
+  function loadCookies() {
+    api("/api/cookie/status").then(function (c) {
+      var parts = Object.keys(c).map(function (k) {
+        return "Slot " + k + ": " + (c[k].valid ? "✅ " + c[k].items + " আইটেম" : "❌ নেই/ইনভ্যালিড");
+      });
+      $("#cookieStatus").textContent = parts.join("  •  ");
+    }).catch(function () {});
+  }
+
+  function startLogs() {
+    if (es) es.close();
+    var box = $("#log");
+    box.textContent = "";
+    es = new EventSource("/api/logs/stream?key=" + encodeURIComponent(key));
+    es.onmessage = function (ev) {
+      try {
+        var d = JSON.parse(ev.data);
+        var div = document.createElement("div");
+        if (/STDERR|ERROR|failed|ব্যর্থ/i.test(d.line)) div.className = "err";
+        div.textContent = new Date(d.ts).toLocaleTimeString() + "  " + d.line;
+        var atBottom = box.scrollTop + box.clientHeight >= box.scrollHeight - 30;
+        box.appendChild(div);
+        while (box.childNodes.length > 500) box.removeChild(box.firstChild);
+        if (atBottom) box.scrollTop = box.scrollHeight;
+      } catch (e) {}
+    };
+  }
+
+  function act(action) {
+    say("অ্যাকশন পাঠানো হচ্ছে…");
+    api("/api/bot/" + action, { method: "POST", body: "{}" })
+      .then(function () { say("✅ " + action + " হয়েছে", "ok"); setTimeout(refresh, 1500); })
+      .catch(function (e) { if (e.message !== "auth") say("❌ " + e.message, "bad"); });
+  }
+
+  $("#loginBtn").onclick = function () {
+    key = $("#pw").value;
+    try { sessionStorage.setItem("khisha_key", key); } catch (e) {}
+    api("/api/status").then(showPanel).catch(function () {});
+  };
+  $("#pw").addEventListener("keydown", function (e) { if (e.key === "Enter") $("#loginBtn").click(); });
+  $("#bStart").onclick = function () { act("start"); };
+  $("#bRestart").onclick = function () { act("restart"); };
+  $("#bStop").onclick = function () { if (confirm("বট বন্ধ করবে?")) act("stop"); };
+  $("#saveCookie").onclick = function () {
+    var data = $("#cookieData").value.trim();
+    if (!data) { say("কুকি ডেটা খালি", "bad"); return; }
+    api("/api/cookie/save", { method: "POST", body: JSON.stringify({ slot: $("#slot").value, data: data }) })
+      .then(function (r) { say("✅ Slot " + r.slot + " সেভ হয়েছে (" + r.items + " আইটেম)", "ok"); $("#cookieData").value = ""; loadCookies(); })
+      .catch(function (e) { if (e.message !== "auth") say("❌ " + e.message, "bad"); });
+  };
+
+  if (key) api("/api/status").then(showPanel).catch(function () {});
+})();
+</script>
+</body>
+</html>
