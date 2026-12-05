@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Khisha Bot Dashboard</title>
+<title>Krishna Bot Dashboard</title>
 <style>
   :root {
     --bg: #0f1115; --card: #171a21; --line: #262b36; --text: #e8eaf0; --muted: #8b93a7;
@@ -45,7 +45,7 @@
 </head>
 <body>
 <main>
-  <h1>🤖 Khisha Bot Dashboard</h1>
+  <h1>🤖 Krishna Bot Dashboard</h1>
 
   <section class="card" id="loginBox">
     <h2>লগইন</h2>
@@ -99,7 +99,7 @@
 (function () {
   var $ = function (s) { return document.querySelector(s); };
   var key = "";
-  try { key = sessionStorage.getItem("khisha_key") || ""; } catch (e) {}
+  try { key = sessionStorage.getItem("krishna_key") || ""; } catch (e) {}
   var es = null, timer = null;
 
   function say(t, cls) { var m = $("#msg"); m.textContent = t || ""; m.className = "muted " + (cls || ""); }
@@ -187,7 +187,7 @@
 
   $("#loginBtn").onclick = function () {
     key = $("#pw").value;
-    try { sessionStorage.setItem("khisha_key", key); } catch (e) {}
+    try { sessionStorage.setItem("krishna_key", key); } catch (e) {}
     api("/api/status").then(showPanel).catch(function () {});
   };
   $("#pw").addEventListener("keydown", function (e) { if (e.key === "Enter") $("#loginBtn").click(); });
