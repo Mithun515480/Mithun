@@ -81,9 +81,13 @@ async function dispatch({ api, event, registry, listeners, config, commandsDir }
   }
 
   const prefix = config.prefix || "!";
-  if (!event.body.startsWith(prefix)) return;
+  const hasPrefix = event.body.startsWith(prefix);
 
-  const args = event.body.slice(prefix.length).trim().split(/\s+/);
+  // noPrefix: true হলে প্রিফিক্স ছাড়াও কমান্ড চলবে; প্রিফিক্স দিলেও চলবে
+  if (!hasPrefix && !config.noPrefix) return;
+
+  const text = hasPrefix ? event.body.slice(prefix.length) : event.body;
+  const args = text.trim().split(/\s+/);
   const name = args.shift().toLowerCase();
   if (!name) return;
 
@@ -91,7 +95,8 @@ async function dispatch({ api, event, registry, listeners, config, commandsDir }
   if (!command) return;
 
   if (command.meta.adminOnly && !(config.adminIDs || []).includes(event.senderID)) {
-    api.sendMessage("এই কমান্ডটা শুধু অ্যাডমিনদের জন্য।", event.threadID);
+    // প্রিফিক্স ছাড়া সাধারণ কথায় অ্যাডমিন-কমান্ডের নাম এলে চুপ থাকবে
+    if (hasPrefix) api.sendMessage("এই কমান্ডটা শুধু অ্যাডমিনদের জন্য।", event.threadID);
     return;
   }
 
